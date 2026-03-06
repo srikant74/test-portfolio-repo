@@ -1,0 +1,361 @@
+/* ============================= */
+/* PRINCIPAL ENGINEER PORTFOLIO  */
+/* PRODUCTION GRADE CSS          */
+/* ============================= */
+
+/* ---------- THEME VARIABLES ---------- */
+
+:root{
+  --bg:#0f172a;
+  --bg-soft:#111827;
+  --text:#ffffff;
+  --text-soft:#cbd5e1;
+  --primary:#00f2ff;
+  --border:rgba(255,255,255,0.08);
+  --shadow:0 10px 40px rgba(0,0,0,0.4);
+}
+
+body.light{
+  --bg:#f5f7fa;
+  --bg-soft:#ffffff;
+  --text:#0f172a;
+  --text-soft:#475569;
+  --primary:#0077ff;
+  --border:rgba(0,0,0,0.08);
+  --shadow:0 10px 30px rgba(0,0,0,0.08);
+}
+
+/* ---------- GLOBAL RESET ---------- */
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+html{
+  scroll-behavior:smooth;
+}
+
+body{
+  font-family:-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  line-height:1.6;
+  transition:background 0.3s ease, color 0.3s ease;
+  overflow-x:hidden;
+}
+
+/* ---------- CUSTOM CURSOR ---------- */
+
+.cursor{
+  width:14px;
+  height:14px;
+  border:2px solid var(--primary);
+  border-radius:50%;
+  position:fixed;
+  pointer-events:none;
+  transform:translate(-50%,-50%);
+  transition:transform 0.08s ease-out;
+  z-index:9999;
+}
+
+/* ---------- NAVBAR ---------- */
+
+header{
+  position:fixed;
+  width:100%;
+  top:0;
+  z-index:1000;
+  backdrop-filter:blur(12px);
+  background:rgba(15,23,42,0.6);
+  border-bottom:1px solid var(--border);
+  transition:all 0.3s ease;
+}
+
+body.light header{
+  background:rgba(255,255,255,0.7);
+}
+
+nav{
+  max-width:1200px;
+  margin:auto;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:1.2rem 2rem;
+}
+
+.logo{
+  font-weight:700;
+  font-size:1.3rem;
+  letter-spacing:1px;
+  color:var(--primary);
+}
+
+nav ul{
+  list-style:none;
+  display:flex;
+  gap:30px;
+}
+
+nav a{
+  text-decoration:none;
+  color:var(--text);
+  font-weight:500;
+  transition:color 0.3s ease;
+}
+
+nav a:hover{
+  color:var(--primary);
+}
+
+#themeToggle{
+  background:none;
+  border:none;
+  font-size:1.1rem;
+  cursor:pointer;
+  color:var(--primary);
+}
+
+/* ---------- HERO SECTION ---------- */
+
+.hero{
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  padding-top:140px;
+}
+
+.hero-content{
+  max-width:1200px;
+  width:90%;
+  margin:auto;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:80px;
+  flex-wrap:wrap;
+}
+
+.hero-text{
+  flex:1;
+  min-width:320px;
+  max-width:650px;
+  animation:fadeUp 1s ease forwards;
+}
+
+.hero-text h1{
+  font-size:3rem;
+  line-height:1.2;
+  margin-bottom:20px;
+}
+
+.hero-text p{
+  font-size:1.1rem;
+  color:var(--text-soft);
+  margin-bottom:35px;
+}
+
+.hero-buttons{
+  display:flex;
+  gap:20px;
+  flex-wrap:wrap;
+}
+
+/* ---------- BUTTONS ---------- */
+
+.btn{
+  padding:12px 26px;
+  background:var(--primary);
+  border-radius:30px;
+  text-decoration:none;
+  color:#000;
+  font-weight:600;
+  transition:all 0.3s ease;
+  box-shadow:0 8px 25px rgba(0,242,255,0.3);
+}
+
+.btn:hover{
+  transform:translateY(-4px);
+  box-shadow:0 12px 30px rgba(0,242,255,0.5);
+}
+
+.btn-outline{
+  padding:12px 26px;
+  border:2px solid var(--primary);
+  border-radius:30px;
+  text-decoration:none;
+  color:var(--primary);
+  font-weight:600;
+  transition:all 0.3s ease;
+}
+
+.btn-outline:hover{
+  background:var(--primary);
+  color:#000;
+}
+
+/* ---------- HERO IMAGE ---------- */
+
+.hero-image{
+  flex:1;
+  display:flex;
+  justify-content:center;
+  animation:fadeIn 1.2s ease forwards;
+}
+
+.hero-image img{
+  width:320px;
+  border-radius:50%;
+  box-shadow:0 0 60px var(--primary);
+  transition:transform 0.4s ease;
+}
+
+.hero-image img:hover{
+  transform:scale(1.05);
+}
+
+/* ---------- METRICS ---------- */
+
+.metrics{
+  display:flex;
+  justify-content:center;
+  gap:80px;
+  padding:120px 20px;
+  flex-wrap:wrap;
+}
+
+.metric{
+  text-align:center;
+}
+
+.metric h2{
+  font-size:2.6rem;
+  color:var(--primary);
+}
+
+.metric p{
+  color:var(--text-soft);
+  margin-top:8px;
+}
+
+/* ---------- ARCHITECTURE SECTION ---------- */
+
+.architecture{
+  padding:120px 20px;
+  text-align:center;
+  max-width:1000px;
+  margin:auto;
+}
+
+.architecture h2{
+  margin-bottom:50px;
+}
+
+.diagram{
+  display:flex;
+  justify-content:center;
+  gap:25px;
+  flex-wrap:wrap;
+  margin-bottom:30px;
+}
+
+.node{
+  padding:18px 25px;
+  background:var(--bg-soft);
+  border:1px solid var(--border);
+  border-radius:12px;
+  cursor:pointer;
+  transition:all 0.3s ease;
+  backdrop-filter:blur(10px);
+}
+
+.node:hover{
+  transform:translateY(-5px);
+  border-color:var(--primary);
+  box-shadow:0 10px 30px rgba(0,242,255,0.2);
+}
+
+.info-box{
+  min-height:40px;
+  color:var(--primary);
+  font-weight:500;
+}
+
+/* ---------- LEADERSHIP ---------- */
+
+.leadership{
+  padding:120px 20px;
+  text-align:center;
+}
+
+.leadership ul{
+  list-style:none;
+  max-width:700px;
+  margin:auto;
+}
+
+.leadership li{
+  margin:12px 0;
+  color:var(--text-soft);
+}
+
+/* ---------- CONTACT ---------- */
+
+.contact{
+  padding:120px 20px;
+  text-align:center;
+}
+
+.contact h2{
+  margin-bottom:20px;
+}
+
+/* ---------- FOOTER ---------- */
+
+footer{
+  padding:30px;
+  text-align:center;
+  border-top:1px solid var(--border);
+  color:var(--text-soft);
+}
+
+/* ---------- ANIMATIONS ---------- */
+
+@keyframes fadeUp{
+  from{opacity:0; transform:translateY(30px);}
+  to{opacity:1; transform:translateY(0);}
+}
+
+@keyframes fadeIn{
+  from{opacity:0;}
+  to{opacity:1;}
+}
+
+/* ---------- RESPONSIVE ---------- */
+
+@media(max-width:900px){
+
+  .hero-content{
+    flex-direction:column;
+    text-align:center;
+    gap:50px;
+  }
+
+  .hero-buttons{
+    justify-content:center;
+  }
+
+  .hero-text h1{
+    font-size:2.4rem;
+  }
+
+  .metrics{
+    gap:40px;
+  }
+
+  nav ul{
+    gap:20px;
+  }
+}
