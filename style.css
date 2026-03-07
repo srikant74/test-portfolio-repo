@@ -132,6 +132,18 @@ nav a:hover {
     .hamburger {
         display: block;
     }
+
+
+    /* Extra start*/
+    .hero {
+
+        padding-top: 100px;
+
+    }
+
+    /* Extra End*/
+
+
 }
 
 /* Hero */
@@ -139,7 +151,8 @@ nav a:hover {
     min-height: 100vh;
     display: flex;
     align-items: center;
-    padding-top: 140px;
+    /* padding-top: 140px; */
+
 }
 
 .hero-content {
@@ -243,4 +256,15 @@ footer {
     text-align: center;
     border-top: 1px solid var(--border);
     color: var(--text-soft);
+}
+
+
+
+
+
+
+/* Extra*/
+
+.highlight {
+    color: var(--primary);
 }
