@@ -1,13 +1,11 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Srikanta Kumar Swain | Principal Engineer</title>
   <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
 
   <div class="cursor"></div>
@@ -15,7 +13,8 @@
   <header>
     <nav>
       <div class="logo">SKS</div>
-      <ul>
+      <div class="hamburger" onclick="toggleMenu()">☰</div>
+      <ul id="navLinks">
         <li><a href="#impact">Impact</a></li>
         <li><a href="#architecture">Architecture</a></li>
         <li><a href="#leadership">Leadership</a></li>
@@ -30,7 +29,7 @@
     <div class="hero-content">
       <div class="hero-text">
         <h1>Srikanta Kumar Swain</h1>
-         <h3>Designing Distributed Systems That Scale to Millions</h3>
+        <h3>Designing Distributed Systems That Scale to Millions</h3>
         <p>
           Principal-level Software Architect with 12+ years leading system design,
           scaling cloud-native platforms, and driving engineering excellence.
@@ -65,14 +64,12 @@
   <!-- INTERACTIVE ARCHITECTURE -->
   <section id="architecture" class="architecture">
     <h2>Interactive System Architecture</h2>
-
     <div class="diagram">
       <div class="node" data-info="API Gateway handling authentication and routing">API Gateway</div>
       <div class="node" data-info="Microservices cluster for business logic">Microservices</div>
       <div class="node" data-info="Distributed cache layer (Redis)">Cache</div>
       <div class="node" data-info="Database cluster with sharding & replication">Database</div>
     </div>
-
     <div class="info-box">Click a node to view architecture details.</div>
   </section>
 
@@ -98,5 +95,4 @@
 
   <script src="script.js"></script>
 </body>
-
 </html>
