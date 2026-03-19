@@ -151,27 +151,6 @@ function isValidEmail(email) {
 }
 
 // ========================================
-// CUSTOM CURSOR
-// ========================================
-
-const cursor = document.querySelector(".cursor");
-if (cursor) {
-    document.addEventListener("mousemove", (e) => {
-        cursor.style.left = e.clientX + "px";
-        cursor.style.top = e.clientY + "px";
-    });
-
-    // Hide cursor on mouse leave
-    document.addEventListener("mouseleave", () => {
-        cursor.style.display = "none";
-    });
-
-    document.addEventListener("mouseenter", () => {
-        cursor.style.display = "block";
-    });
-}
-
-// ========================================
 // SMOOTH SCROLL BEHAVIOR
 // ========================================
 

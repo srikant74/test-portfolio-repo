@@ -52,22 +52,6 @@ body {
 }
 
 /* ========================================
-   CURSOR
-   ======================================== */
-
-.cursor {
-    width: 12px;
-    height: 12px;
-    border: 2px solid var(--primary);
-    border-radius: 50%;
-    position: fixed;
-    pointer-events: none;
-    transform: translate(-50%, -50%);
-    transition: transform 0.08s ease-out;
-    z-index: 9999;
-}
-
-/* ========================================
    HEADER & NAVBAR
    ======================================== */
 
@@ -517,6 +501,7 @@ section:nth-child(even) {
     border-radius: 12px;
     border: 1px solid var(--border);
     transition: all 0.3s ease;
+    position: relative;
 }
 
 .timeline-content:hover {
@@ -549,22 +534,30 @@ section:nth-child(even) {
 }
 
 .org-logo {
-    width: 60px;
-    height: 60px;
-    margin-bottom: 1rem;
-    border-radius: 50%;
+    width: 95%;
+    height: 140px;
+    margin: 0 auto 1.5rem;
+    border-radius: 10px;
     background: var(--bg-alt);
     display: flex;
     align-items: center;
     justify-content: center;
     border: 2px solid var(--primary);
     overflow: hidden;
+    box-shadow: 0 6px 20px rgba(0, 242, 255, 0.2);
+    transition: all 0.3s ease;
+}
+
+.org-logo:hover {
+    box-shadow: 0 8px 30px rgba(0, 242, 255, 0.3);
+    transform: scale(1.05);
 }
 
 .org-logo img {
     width: 100%;
     height: 100%;
-    object-fit: cover;
+    object-fit: contain;
+    padding: 15px;
 }
 
 /* ========================================
@@ -593,8 +586,8 @@ section:nth-child(even) {
 }
 
 .recognition-image {
-    width: 100px;
-    height: 100px;
+    width: 90%;
+    height: 220px;
     margin: 0 auto 1.5rem;
     border-radius: 12px;
     background: linear-gradient(135deg, var(--primary), var(--secondary));
@@ -602,6 +595,12 @@ section:nth-child(even) {
     align-items: center;
     justify-content: center;
     overflow: hidden;
+    box-shadow: 0 8px 25px rgba(0, 242, 255, 0.25);
+    transition: all 0.3s ease;
+}
+
+.recognition-image:hover {
+    box-shadow: 0 10px 35px rgba(0, 242, 255, 0.35);
 }
 
 .recognition-image img {
@@ -644,6 +643,56 @@ section:nth-child(even) {
 
     .timeline-marker {
         left: 0;
+    }
+
+    .timeline-content {
+        padding: 1.2rem 1rem 1.5rem 1rem;
+    }
+
+    .org-logo {
+        width: 100%;
+        height: 300px;
+        margin: 0 0 1.5rem 0;
+        border-radius: 12px;
+    }
+
+    .org-logo img {
+        padding: 8px;
+    }
+
+    .recognition-image {
+        width: 100%;
+        height: 280px;
+    }
+
+    .recognition-card {
+        padding: 1.5rem 1rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .timeline-content {
+        padding: 1.2rem 0.8rem 1.5rem 0.8rem;
+    }
+
+    .org-logo {
+        width: 100%;
+        height: 350px;
+        margin: 0 0 1.5rem 0;
+        border-radius: 15px;
+    }
+
+    .org-logo img {
+        padding: 5px;
+    }
+
+    .recognition-image {
+        width: 100%;
+        height: 320px;
+    }
+
+    .recognition-card {
+        padding: 1.2rem 0.8rem;
     }
 }
 
