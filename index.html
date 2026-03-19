@@ -12,115 +12,237 @@
 
     <div class="cursor"></div>
 
+    <!-- HEADER -->
     <header>
-        <nav>
-            <div class="logo">SKS</div>
-            <div class="hamburger" onclick="toggleMenu()">☰</div>
-            <ul id="navLinks">
-                <li><a href="#impact">Impact</a></li>
-                <li><a href="#architecture">Architecture</a></li>
-                <li><a href="#leadership">Leadership</a></li>
-                <li><a href="#contact">Contact</a></li>
-            </ul>
-            <button id="themeToggle">🌙</button>
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="logo">SKS</div>
+                <div class="hamburger" onclick="toggleMenu()">☰</div>
+                <ul id="navLinks" class="nav-links">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#skills">Skills</a></li>
+                    <li><a href="#experience">Experience</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+                <button id="themeToggle" class="theme-toggle">🌙</button>
+            </div>
         </nav>
     </header>
 
-    <!-- HERO -->
-    <section class="hero">
-        <div class="hero-content">
+    <!-- HERO SECTION -->
+    <section id="home" class="hero">
+        <div class="hero-container">
             <div class="hero-text">
-                <h1>Hi, I'm <span class="highlight"></span></h1>
-                <h1><span class="highlight">Srikanta Kumar Swain</span></h1>
-                <h2> I'm a <span class="highlight">Software Engineer , Solution Architect , Full Stack Developper</span>
-                </h2>
-                <!-- <h3>Designing Distributed Systems That Scale to Millions</h3> -->
-                <p style="margin-top: 20px;">
-                    Principal-level Software Architect with 12+ years leading system design,
-                    scaling cloud-native platforms, and driving engineering excellence.
+                <h1>Hi, I'm <span class="highlight">Srikanta Kumar Swain</span></h1>
+                <h2>Principal Software Engineer & Solution Architect</h2>
+                <p>
+                    Designing and scaling cloud-native platforms with 12+ years of experience in system architecture,
+                    distributed systems, and engineering excellence.
                 </p>
 
-
-
-
-                <div style="display: flex; gap: 30px;">
-                    <div class="metric" style="text-align: center;">
+                <div class="hero-metrics">
+                    <div class="metric-item">
                         <h3 class="counter" data-target="12">0</h3>
                         <p>Years Experience</p>
                     </div>
-                    <div class="metric" style="text-align: center;">
+                    <div class="metric-item">
                         <h3 class="counter" data-target="5">0</h3>
                         <p>Organizations</p>
                     </div>
-                    <div class="metric" style="text-align: center;">
+                    <div class="metric-item">
                         <h3 class="counter" data-target="1000000">0</h3>
                         <p>Users Impacted</p>
                     </div>
                 </div>
 
-
-
-
                 <div class="hero-buttons">
-                    <a href="resume.pdf" download class="btn magnetic">Download Resume</a>
-                    <a href="#contact" class="btn-outline magnetic">Connect</a>
+                    <a href="#contact" class="btn btn-primary">Get In Touch</a>
+                    <a href="#experience" class="btn btn-secondary">View Work</a>
                 </div>
             </div>
             <div class="hero-image">
-                <img src="profile.jpg" alt="Profile">
+                <img src="profile.jpg" alt="Profile Picture">
             </div>
         </div>
     </section>
 
-    <!-- IMPACT -->
-    <section id="impact" class="metrics">
-        <div class="metric">
-            <h2 class="counter" data-target="12">0</h2>
-            <p>Years Experience</p>
-        </div>
-        <div class="metric">
-            <h2 class="counter" data-target="5">0</h2>
-            <p>Organizations</p>
-        </div>
-        <div class="metric">
-            <h2 class="counter" data-target="1000000">0</h2>
-            <p>Users Impacted</p>
+    <!-- ABOUT ME SECTION -->
+    <section id="about" class="about">
+        <div class="section-container">
+            <h2 class="section-title">About Me</h2>
+            <div class="about-grid">
+                <div class="about-card">
+                    <h3>Background</h3>
+                    <p>
+                        I'm a Principal Software Architect with a passion for building scalable systems that serve millions of users. 
+                        My expertise spans cloud architecture, microservices, and distributed systems design.
+                    </p>
+                </div>
+                <div class="about-card">
+                    <h3>Approach</h3>
+                    <p>
+                        I focus on clean code, architectural excellence, and fostering engineering cultures. 
+                        I believe in solving complex problems through elegant solutions and continuous learning.
+                    </p>
+                </div>
+                <div class="about-card">
+                    <h3>Vision</h3>
+                    <p>
+                        My goal is to mentor talented teams and contribute to projects that have real impact. 
+                        I'm passionate about open source, technical leadership, and advancing the tech community.
+                    </p>
+                </div>
+            </div>
         </div>
     </section>
 
-    <!-- INTERACTIVE ARCHITECTURE -->
-    <section id="architecture" class="architecture">
-        <h2>Interactive System Architecture</h2>
-        <div class="diagram">
-            <div class="node" data-info="API Gateway handling authentication and routing">API Gateway</div>
-            <div class="node" data-info="Microservices cluster for business logic">Microservices</div>
-            <div class="node" data-info="Distributed cache layer (Redis)">Cache</div>
-            <div class="node" data-info="Database cluster with sharding & replication">Database</div>
+    <!-- SKILLS SECTION -->
+    <section id="skills" class="skills">
+        <div class="section-container">
+            <h2 class="section-title">Skills & Technologies</h2>
+            <div class="skills-grid">
+                <div class="skill-chip">Java</div>
+                <div class="skill-chip">JavaScript</div>
+                <div class="skill-chip">TypeScript</div>
+                <div class="skill-chip">Python</div>
+                <div class="skill-chip">Databases Test</div>
+                <div class="skill-chip">SQL</div>
+                <div class="skill-chip">NoSQL</div>
+                <div class="skill-chip">AWS</div>
+                <div class="skill-chip">Docker</div>
+                <div class="skill-chip">Kubernetes</div>
+                <div class="skill-chip">Microservices</div>
+                <div class="skill-chip">REST APIs</div>
+                <div class="skill-chip">System Design</div>
+                <div class="skill-chip">React</div>
+                <div class="skill-chip">Spring Boot</div>
+                <div class="skill-chip">Git</div>
+            </div>
         </div>
-        <div class="info-box">Click a node to view architecture details.</div>
     </section>
 
-    <!-- LEADERSHIP -->
-    <section id="leadership" class="leadership">
-        <h2>Engineering Leadership</h2>
-        <ul>
-            <li>Led cross-functional teams of 10+ engineers</li>
-            <li>Defined system architecture standards</li>
-            <li>Reduced infrastructure cost by 30%</li>
-            <li>Improved deployment frequency by 3x</li>
-        </ul>
+    <!-- EXPERIENCE SECTION (TIMELINE) -->
+    <section id="experience" class="experience">
+        <div class="section-container">
+            <h2 class="section-title">Experience Timeline</h2>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-marker"></div>
+                    <div class="timeline-content">
+                        <h3>Senior Principal Engineer</h3>
+                        <p class="job-company">TechCorp Inc.</p>
+                        <p class="job-date">2020 - Present</p>
+                        <p class="job-description">
+                            Led architectural overhaul of core platform, reducing latency by 40% and enabling 10x scale. 
+                            Mentored team of 15 engineers.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-marker"></div>
+                    <div class="timeline-content">
+                        <h3>Principal Engineer</h3>
+                        <p class="job-company">CloudSystems Ltd.</p>
+                        <p class="job-date">2017 - 2020</p>
+                        <p class="job-description">
+                            Designed and implemented distributed system handling millions of concurrent users. 
+                            Established best practices for microservices architecture.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-marker"></div>
+                    <div class="timeline-content">
+                        <h3>Senior Software Engineer</h3>
+                        <p class="job-company">DataFlow Systems</p>
+                        <p class="job-date">2014 - 2017</p>
+                        <p class="job-description">
+                            Built real-time data processing platform using Kafka and Spark. 
+                            Improved system performance by 3x through optimization.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-marker"></div>
+                    <div class="timeline-content">
+                        <h3>Software Engineer</h3>
+                        <p class="job-company">StartupXYZ</p>
+                        <p class="job-date">2012 - 2014</p>
+                        <p class="job-description">
+                            Developed core backend services for SaaS platform using Java and Spring. 
+                            Grew platform from 1k to 100k users.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
     </section>
 
+
+    <!-- TODO : RECOGNITION -->
+
+
+
+
+    <!-- CONTACT SECTION -->
     <section id="contact" class="contact">
-        <h2>Let’s Build At Scale</h2>
-        <p>Email: example@email.com</p>
+        <div class="section-container">
+            <h2 class="section-title">Get In Touch</h2>
+            <p class="contact-subtitle">Have a project or opportunity? Let's connect!</p>
+
+            <form id="contactForm" class="contact-form">
+                <div class="form-group">
+                    <label for="name">Your Name</label>
+                    <input type="text" id="name" name="name" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Your Email</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="subject">Subject</label>
+                    <input type="text" id="subject" name="subject" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="message">Message</label>
+                    <textarea id="message" name="message" rows="6" required></textarea>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-submit">Send Message</button>
+            </form>
+
+            <div id="formMessage" class="form-message"></div>
+        </div>
     </section>
 
+    <!-- FOOTER -->
     <footer>
-        © 2026 Srikanta Kumar Swain
+        <div class="footer-content">
+            <p>&copy; 2026 Srikanta Kumar Swain. All rights reserved.</p>
+            <div class="social-links">
+                <a href="https://linkedin.com" target="_blank" title="LinkedIn">LinkedIn</a>
+                <a href="https://github.com" target="_blank" title="GitHub">GitHub</a>
+                <a href="mailto:srikanta@example.com" title="Email">Email</a>
+            </div>
+        </div>
     </footer>
 
     <script src="script.js"></script>
 </body>
 
 </html>
+ 
+
+
+
+
+
+
+
