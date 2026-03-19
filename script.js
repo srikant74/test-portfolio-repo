@@ -38,31 +38,46 @@ document.querySelectorAll(".nav-links a").forEach(link => {
 // ========================================
 
 const counters = document.querySelectorAll(".counter");
-let counterAnimated = false;
+const animatedCounters = new Set();
 
-window.addEventListener("scroll", () => {
-    if (counterAnimated) return;
+function animateCounter(counter) {
+    if (animatedCounters.has(counter)) return;
+    
+    animatedCounters.add(counter);
+    const target = +counter.dataset.target;
+    let count = 0;
+    const step = target / 100;
+    const interval = setInterval(() => {
+        count += step;
+        if (count >= target) {
+            if (target === 1000000) {
+                counter.textContent = "1M+";
+            } else {
+                counter.textContent = target.toLocaleString();
+            }
+            clearInterval(interval);
+        } else {
+            counter.textContent = Math.floor(count).toLocaleString();
+        }
+    }, 20);
+}
 
+function checkCountersInView() {
     counters.forEach(counter => {
+        if (animatedCounters.has(counter)) return;
+        
         const rect = counter.getBoundingClientRect();
-        if (rect.top < window.innerHeight) {
-            counterAnimated = true;
-            const target = +counter.dataset.target;
-            let count = 0;
-            const step = target / 100;
-            const interval = setInterval(() => {
-                count += step;
-                if (count >= target) {
-                    counter.textContent = target.toLocaleString() + (target >= 1000000 ? "" : "");
-                    if (target === 1000000) counter.textContent = "1M+";
-                    clearInterval(interval);
-                } else {
-                    counter.textContent = Math.floor(count).toLocaleString();
-                }
-            }, 20);
+        if (rect.top < window.innerHeight && rect.bottom > 0) {
+            animateCounter(counter);
         }
     });
-});
+}
+
+// Check on page load
+window.addEventListener("DOMContentLoaded", checkCountersInView);
+
+// Check on scroll
+window.addEventListener("scroll", checkCountersInView);
 
 // ========================================
 // CONTACT FORM HANDLING
