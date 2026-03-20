@@ -114,10 +114,24 @@ if (contactForm) {
 
         try {
             // Simulate API call
-            await new Promise(resolve => setTimeout(resolve, 1500));
+            await new Promise(resolve => setTimeout(resolve, 1000));
+
+            // Compose mailto body and Gmail compose URL
+            const recipient = "srikantaswain74@gmail.com";
+            const mailSubject = encodeURIComponent(subject || "Portfolio Contact Request");
+            const mailBody = encodeURIComponent(`Name: ${name}\nEmail: ${email}\n\n${message}`);
+
+            // Open Gmail compose in new tab (preferred)
+            const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${recipient}&su=${mailSubject}&body=${mailBody}`;
+            window.open(gmailUrl, '_blank');
+
+            // Fallback to default email client if Gmail is not available
+            setTimeout(() => {
+                window.location.href = `mailto:${recipient}?subject=${mailSubject}&body=${mailBody}`;
+            }, 500);
 
             // Success response
-            showMessage("✓ Message sent successfully! I'll get back to you soon.", "success");
+            showMessage("✓ Opening Gmail compose window (fallback to mailto if blocked).", "success");
             contactForm.reset();
 
             // Re-enable button after success
