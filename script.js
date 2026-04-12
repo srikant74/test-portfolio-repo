@@ -85,6 +85,7 @@ window.addEventListener("scroll", checkCountersInView);
 
 const contactForm = document.getElementById("contactForm");
 const formMessage = document.getElementById("formMessage");
+const formspreeEndpoint = "https://formspree.io/f/meevjjrl"; // Replace with your actual Formspree form ID
 
 if (contactForm) {
     contactForm.addEventListener("submit", async (e) => {
@@ -95,7 +96,6 @@ if (contactForm) {
         const subject = document.getElementById("subject").value.trim();
         const message = document.getElementById("message").value.trim();
 
-        // Validation
         if (!name || !email || !subject || !message) {
             showMessage("Please fill in all fields.", "error");
             return;
@@ -106,41 +106,33 @@ if (contactForm) {
             return;
         }
 
-        // Simulate form submission (in production, send to backend API)
         const submitButton = contactForm.querySelector(".btn-submit");
         const originalText = submitButton.textContent;
         submitButton.textContent = "Sending...";
         submitButton.disabled = true;
 
         try {
-            // Simulate API call
-            await new Promise(resolve => setTimeout(resolve, 1000));
+            const formData = new FormData(contactForm);
+            formData.set("message", `This man wants to connect with you.\n\nName: ${name}\nEmail: ${email}\nSubject: ${subject}\n\n${message}`);
+            formData.set("subject", subject);
 
-            // Compose mailto body and Gmail compose URL
-            const recipient = "srikantaswain74@gmail.com";
-            const mailSubject = encodeURIComponent(subject || "Portfolio Contact Request");
-            const mailBody = encodeURIComponent(`Name: ${name}\nEmail: ${email}\n\n${message}`);
+            const response = await fetch(formspreeEndpoint, {
+                method: "POST",
+                body: formData,
+                headers: {
+                    Accept: "application/json"
+                }
+            });
 
-            // Open Gmail compose in new tab (preferred)
-            const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${recipient}&su=${mailSubject}&body=${mailBody}`;
-            window.open(gmailUrl, '_blank');
+            if (!response.ok) {
+                throw new Error("Formspree submission failed");
+            }
 
-            // Fallback to default email client if Gmail is not available
-            setTimeout(() => {
-                window.location.href = `mailto:${recipient}?subject=${mailSubject}&body=${mailBody}`;
-            }, 500);
-
-            // Success response
-            showMessage("✓ Opening Gmail compose window (fallback to mailto if blocked).", "success");
+            showMessage("Message sent! Thank you — I will get back to you soon.", "success");
             contactForm.reset();
-
-            // Re-enable button after success
-            setTimeout(() => {
-                submitButton.textContent = originalText;
-                submitButton.disabled = false;
-            }, 2000);
         } catch (error) {
-            showMessage("An error occurred. Please try again.", "error");
+            showMessage("Unable to send message. Please try again later.", "error");
+        } finally {
             submitButton.textContent = originalText;
             submitButton.disabled = false;
         }
