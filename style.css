@@ -414,11 +414,30 @@ section:nth-child(even) {
    SKILLS SECTION
    ======================================== */
 
+.skill-sections {
+    display: grid;
+    gap: 1.5rem;
+}
+
+.skill-section {
+    background: var(--bg-soft);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 1.6rem;
+}
+
+.skill-section-title {
+    margin-bottom: 1rem;
+    color: var(--primary);
+    font-size: 1.05rem;
+    font-weight: 700;
+}
+
 .skills-grid {
     display: flex;
     flex-wrap: wrap;
     gap: 0.8rem;
-    justify-content: center;
+    justify-content: flex-start;
     margin: 0 auto;
 }
 
@@ -575,20 +594,20 @@ section:nth-child(even) {
 }
 
 .org-logo {
-    width: 95%;
-    max-width: 400px;
+    width: 90%;
+    max-width: 320px;
     margin: 0 auto 1.5rem;
-    border-radius: 10px;
-    background: var(--bg-alt);
+    border-radius: 12px;
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
     display: flex;
     align-items: center;
     justify-content: center;
-    border: 2px solid var(--primary);
     overflow: hidden;
-    box-shadow: 0 6px 20px rgba(0, 242, 255, 0.2);
+    box-shadow: 0 8px 25px rgba(0, 242, 255, 0.25);
     transition: all 0.3s ease;
+    /* aspect-ratio: 4 / 3; */
     min-height: 120px;
-    max-height: 160px;
+    max-height: 200px;
 }
 
 .org-logo:hover {
@@ -708,11 +727,10 @@ section:nth-child(even) {
 
     .org-logo {
         width: 100%;
-        max-width: 100%;
-        margin: 0 0 1.5rem 0;
-        border-radius: 12px;
-        min-height: 140px;
-        max-height: 180px;
+        /* aspect-ratio: 4 / 3; */
+        min-height: 160px;
+        max-height: 240px;
+        height: auto;
     }
 
     .org-logo img {
@@ -743,10 +761,10 @@ section:nth-child(even) {
 
     .org-logo {
         width: 100%;
-        max-width: 100%;
-        height: 140px;
-        margin: 0 0 1.2rem 0;
-        border-radius: 12px;
+        /* aspect-ratio: 4 / 3; */
+        min-height: 140px;
+        max-height: 200px;
+        height: auto;
     }
 
     .org-logo img {
@@ -1056,7 +1074,7 @@ footer {
 
     .org-logo {
         width: 100%;
-        aspect-ratio: 16 / 9;
+        /* aspect-ratio: 16 / 9; */
         max-height: 300px;
         border-radius: 14px;
     }
